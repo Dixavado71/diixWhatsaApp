@@ -12,6 +12,13 @@ import promotionRoutes from './modules/promotions/routes/promotionRoutes.js';
 import tenantRoutes from './modules/tenants/routes/tenantRoutes.js';
 import productRoutes from './modules/products/routes/productRoutes.js';
 import userRoutes from './modules/users/routes/userRoutes.js';
+
+// New Dashboard modules
+import orderRoutes from './modules/orders/routes/orderRoutes.js';
+import conversationRoutes from './modules/conversations/routes/conversationRoutes.js';
+import dashboardRoutes from './modules/dashboard/routes/dashboardRoutes.js';
+import transactionRoutes from './modules/transactions/routes/transactionRoutes.js';
+
 import { asyncHandler, errorHandler, notFoundHandler } from './shared/middleware/errorHandler.js';
 import { optionalAuth } from './shared/middleware/auth.js';
 import { generalLimiter } from './shared/middleware/rateLimiter.js';
@@ -586,6 +593,12 @@ apiRouter.use('/tenant/promotions', promotionRoutes);
 
 // Users module routes (modularized) - Admin only for user management
 apiRouter.use('/admin/users', userRoutes);
+
+// New Dashboard modules routes
+apiRouter.use('/dashboard', dashboardRoutes);
+apiRouter.use('/orders', orderRoutes);
+apiRouter.use('/conversations', conversationRoutes);
+apiRouter.use('/transactions', transactionRoutes);
 
 // Mount all API routes under /api/v1/
 app.use(`/api/${API_VERSION}`, apiRouter);
